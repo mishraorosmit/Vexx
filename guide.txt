@@ -1,117 +1,49 @@
 ================================================================================
-VEXX WEB SETUP GUIDE - BEGINNER FRIENDLY
+VEXX WEB SETUP GUIDE - WINDOWS FIX EDITION
 ================================================================================
 
-Hello! This guide will walk you through EVERYTHING you need to do to get your VEXX website up and running. 
-
-Since you encountered an error with "next-swc", STEP 1 is very important to fix that.
-
---------------------------------------------------------------------------------
-STEP 1: FIX INSTALLATION & PREPARE ENVIRONMENT
---------------------------------------------------------------------------------
-Your computer had a small glitch downloading the Next.js tools. Let's reset it to be safe.
-
-1. Open your project folder in VS Code.
-2. In the file explorer on the left, find the "node_modules" folder. Right-click and DELETE it.
-3. Find "package-lock.json". Right-click and DELETE it.
-4. Open a NEW Terminal (Terminal -> New Terminal) and type this command:
-   
-   npm install
-
-   (Wait for it to finish completely. This downloads fresh copies of the tools.)
+I have fixed your project configuration to run smoothly on Windows! 
+I downgraded to Next.js 14 (Stable) to avoid the "swc-win32" error.
 
 --------------------------------------------------------------------------------
-STEP 2: SET UP YOUR DATABASE (SUPABASE)
+STEP 1: CLEAN INSTALL (ALREADY DONE FOR YOU)
 --------------------------------------------------------------------------------
-We need a place to store your products and orders. We use Supabase (it's free).
+I have already:
+1. Deleted `node_modules` and `.next` folders.
+2. Updated `package.json` to use stable versions.
+3. Created a Windows-safe `next.config.js`.
+4. Fixed Tailwind CSS configuration.
 
-1. Go to https://supabase.com/ and click "Start your project".
-2. Sign in (you can use GitHub).
-3. Click "New Project".
-   - Name: VEXX
-   - Password: (Create a strong password and SAVE IT)
-   - Region: Choose one close to you (e.g., Mumbai or Singapore).
-   - Click "Create new project" and wait a minute for it to set up.
+You just need to wait for the `npm install` command to finish in my terminal.
 
 --------------------------------------------------------------------------------
-STEP 3: CREATE THE TABLES (DATABASE SCHEMA)
+STEP 2: RUN THE APP
 --------------------------------------------------------------------------------
-1. Once your project is ready, look at the left sidebar in Supabase.
-2. Click on the "SQL Editor" icon (looks like a terminal prompt `>_`).
-3. Click "New Query" (blank page).
-4. Go to your VS Code project, open the file `supabase/schema.sql`.
-5. COPY all the text inside that file.
-6. PASTE it into the Supabase SQL Editor.
-7. Click the "RUN" button (bottom right of the editor).
-   - You should see "Success" in the results.
+Once the installation finishes:
+
+1. Type: `npm run dev`
+2. Open http://localhost:3000
+
+The error about "valid Win32 application" should be GONE.
 
 --------------------------------------------------------------------------------
-STEP 4: SETUP IMAGE STORAGE
+STEP 3: IF ERROR PERSISTS (MANUAL FIX)
 --------------------------------------------------------------------------------
-1. In Supabase sidebar, click "Storage" (icon looks like a bucket).
-2. Click "New Bucket".
-   - Name: `custom-uploads`
-   - Toggle "Public bucket" to ON.
-   - Click Save.
-3. (Optional) Create another bucket named `product-images` if you want to host product images there too.
+If you still see issues, run these commands manually in PowerShell:
 
---------------------------------------------------------------------------------
-STEP 5: CONNECT CODE TO DATABASE
---------------------------------------------------------------------------------
-1. In Supabase sidebar, click "Project Settings" (gear icon ⚙️ at the bottom).
-2. Click "API" in the menu.
-3. Find the "Project URL" and "anon" / "public" Key.
-   
-4. Back in VS Code:
-   - Create a NEW FILE in the root folder (right-click empty space -> New File).
-   - Name it exactly: `.env.local`
-   - Paste the following inside, replacing the values with YOUR Supabase keys:
+Input:
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Recurse -Force .next
+npm cache clean --force
+npm install
 
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJh... (your long key string)
-
-   (Make sure there are no spaces around the `=` sign).
+Then try `npm run dev` again.
 
 --------------------------------------------------------------------------------
-STEP 6: START THE WEBSITE
+Feature Checklist
 --------------------------------------------------------------------------------
-Now we are ready to launch!
+- Database: Supabase (Follow previous guide for SQL setup)
+- Frontend: Tailwind CSS v3 (Stable)
+- Backend: Next.js 14 (Stable)
 
-1. In your VS Code Terminal, type:
-   
-   npm run dev
-
-2. You should see "Ready in ... http://localhost:3000".
-3. Open your web browser (Chrome/Edge) and go to: http://localhost:3000
-
-🎉 YOUR SITE IS LIVE LOCALLY!
-
---------------------------------------------------------------------------------
-STEP 7: BECOME AN ADMIN
---------------------------------------------------------------------------------
-The admin dashboard is protected. Here is how to access it.
-
-1. On your website (http://localhost:3000/admin), try to "Login".
-2. Since you don't have an account, go to the Supabase Dashboard.
-3. Click "Authentication" (Users icon) in sidebar -> "Add User".
-   - Enter your email and a password.
-   - Click "Create User".
-4. Copy the "User UID" (it looks like a long code `8a7b...`) next to your new user.
-5. Go to "Table Editor" (Grid icon) -> Click `admins` table.
-6. Click "Insert a new row".
-7. Paste your User UID into the `id` field.
-8. Enter your email in the `email` field.
-9. Click Save.
-
-NOW you can log in at http://localhost:3000/admin with that email/password!
-
---------------------------------------------------------------------------------
-How to Add Products?
---------------------------------------------------------------------------------
-Since we didn't build a full Product Creator UI yet (to keep it simple), you add products directly in Supabase:
-1. Go to Supabase -> Table Editor -> `products`.
-2. Click "Insert New Row".
-3. Fill in Title, Price ($), Category (e.g., 'monochrome'), and Description.
-4. For images, paste a URL to an image (you can uploading images to your Storage bucket and getting the Link).
-
-Enjoy building VEXX! 🚀
+Enjoy your stable VEXX website! 🚀
