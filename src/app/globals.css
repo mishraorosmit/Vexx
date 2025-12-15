@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  /* VEXX Palette: Minimalist Black/White/Beige */
+  --background: #f8f8f8; /* Off-white */
+  --foreground: #111111; /* Soft black */
+  --accent: #d4d4d8; /* Light gray/beige accent */
+  --muted: #737373;
+  
+  --font-inter: "Inter", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space);
+  
+  --animate-fade-in: fade-in 0.5s ease-in-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
